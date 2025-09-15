@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С Днём Рождения Папочка</title>
+<style>
+  body {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(to bottom, #d9b37d, #f9d6a9);
+    min-height: 100vh;
+    font-family: "Comic Sans MS", cursive, sans-serif;
+    overflow: hidden;
+    touch-action: manipulation;
+  }
+
+  h1 {
+    font-size: 2.2rem;
+    color: #2f2f2f;
+    letter-spacing: 3px;
+    opacity: 0;
+    transform: translateY(-20px);
+    animation: fadeIn 1s ease forwards;
+    animation-delay: 0.3s;
+    text-align: center;
+    padding: 0 15px;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+  }
+
+  .scene {
+    position: relative;
+    width: 200px;
+    height: 240px;
+    margin-top: 20px;
+    opacity: 0;
+    transform: scale(0.8);
+    animation: fadeInScale 1s ease forwards;
+    animation-delay: 1s;
+  }
+
+  /* Лягушка */
+  .frog {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 160px;
+    height: 160px;
+    background: #8ca17a;
+    border-radius: 50%;
+    z-index: 10;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  }
+
+  .belly {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 80px;
+    background: #f9eab3;
+    border-radius: 50%;
+  }
+
+  /* Лапки */
+  .arm {
+    position: absolute;
+    top: 90px;
+    width: 25px;
+    height: 35px;
+    background: #8ca17a;
+    border-radius: 15px;
+    z-index: 5;
+  }
+  .arm.left { left: 20px; transform: rotate(15deg); }
+  .arm.right { right: 20px; transform: rotate(-15deg); }
+
+  .leg {
+    position: absolute;
+    bottom: -5px;
+    width: 30px;
+    height: 25px;
+    background: #8ca17a;
+    border-radius: 15px;
+  }
+  .leg.left { left: 30px; }
+  .leg.right { right: 30px; }
+
+  /* Глаза */
+  .eye {
+    position: absolute;
+    top: 30px;
+    width: 28px;
+    height: 28px;
+    background: #8ca17a;
+    border-radius: 50%;
+  }
+  .eye.left { left: 25px; }
+  .eye.right { right: 25px; }
+
+  .pupil {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    width: 12px;
+    height: 12px;
+    background: #2f2f2f;
+    border-radius: 50%;
+  }
+
+  /* Улыбка */
+  .mouth {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 35px;
+    height: 15px;
+    border-bottom: 3px solid #2f2f2f;
+    border-radius: 50%;
+  }
+
+  /* Росток с цветком */
+  .sprout {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 25px;
+    background: #5d8b46;
+    border-radius: 2px;
+  }
+  .leaf {
+    position: absolute;
+    top: -5px;
+    width: 12px;
+    height: 6px;
+    background: #5d8b46;
+    border-radius: 6px;
+  }
+  .leaf.left { left: -10px; transform: rotate(-30deg); }
+  .leaf.right { right: -10px; transform: rotate(30deg); }
+  .flower {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 14px;
+    background: white;
+    border-radius: 50%;
+    border: 2px solid #e6d06f;
+    box-shadow: 0 0 0 3px white;
+  }
+  .flower::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 4px;
+    height: 4px;
+    background: #e6d06f;
+    border-radius: 50%;
+  }
+
+  /* Шары */
+  .balloon {
+    position: absolute;
+    width: 40px;
+    height: 50px;
+    border-radius: 50%;
+    z-index: 1;
+    opacity: 0;
+    box-shadow: inset -5px -5px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .balloon::after {
+    content: "";
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    width: 2px;
+    height: 20px;
+    background: #333;
+    transform: translateX(-50%);
+  }
+
+  .balloon.red { background: #e74c3c; }
+  .balloon.yellow { background: #f1c40f; }
+  .balloon.blue { background: #3498db; }
+  .balloon.purple { background: #9b59b6; }
+  .balloon.green { background: #2ecc71; }
+
+  /* Сердечко */
+  .heart {
+    position: absolute;
+    top: 10%;
+    right: 10%;
+    font-size: 2.5rem;
+    color: #e74c3c;
+    opacity: 0;
+    animation: pop 0.6s ease forwards;
+    animation-delay: 1.8s;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+  }
+
+  /* Подпись */
+  .signature {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    font-size: 1.2rem;
+    color: #2f2f2f;
+    font-style: italic;
+    opacity: 0;
+    animation: fadeIn 1s ease forwards;
+    animation-delay: 2.5s;
+  }
+
+  /* Контейнер для шариков вверху */
+  .balloons-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 30%;
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  /* Гирлянда из флажков */
+  .garland {
+    position: fixed;
+    top: 10px;
+    left: 0;
+    width: 100%;
+    height: 40px;
+    display: flex;
+    justify-content: space-around;
+    z-index: 4;
+  }
+
+  .flag {
+    width: 30px;
+    height: 40px;
+    position: relative;
+    background: #e74c3c;
+    clip-path: polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%);
+    animation: flagWave 3s infinite;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+
+  .flag::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.3);
+    clip-path: polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%);
+  }
+
+  .flag:nth-child(1) { background: #e74c3c; animation-delay: 0s; }
+  .flag:nth-child(2) { background: #f1c40f; animation-delay: 0.2s; }
+  .flag:nth-child(3) { background: #2ecc71; animation-delay: 0.4s; }
+  .flag:nth-child(4) { background: #3498db; animation-delay: 0.6s; }
+  .flag:nth-child(5) { background: #9b59b6; animation-delay: 0.8s; }
+  .flag:nth-child(6) { background: #e74c3c; animation-delay: 1s; }
+  .flag:nth-child(7) { background: #f1c40f; animation-delay: 1.2s; }
+  .flag:nth-child(8) { background: #2ecc71; animation-delay: 1.4s; }
+  .flag:nth-child(9) { background: #3498db; animation-delay: 1.6s; }
+
+  /* Веревка для гирлянды */
+  .garland::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #8c7b5c;
+    z-index: -1;
+  }
+
+  /* Анимации */
+  @keyframes fadeIn {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeInScale {
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes pop {
+    0% { opacity: 0; transform: scale(0); }
+    70% { opacity: 1; transform: scale(1.2); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes launchBalloon {
+    0% {
+      opacity: 1;
+      transform: translate(0, 0) scale(0.5);
+    }
+    20% {
+      transform: translate(var(--translate-x-initial), var(--translate-y-initial)) scale(0.8);
+    }
+    100% {
+      opacity: 1;
+      transform: translate(var(--translate-x-final), var(--translate-y-final)) scale(1);
+    }
+  }
+
+  @keyframes flagWave {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-5px) rotate(2deg); }
+  }
+</style>
+</head>
+<body>
+
+<h1>С ДНЕМ РОЖДЕНИЯ ПАПОЧКА</h1>
+
+<div class="scene">
+  <!-- Лягушка -->
+  <div class="frog">
+    <div class="eye left"><div class="pupil"></div></div>
+    <div class="eye right"><div class="pupil"></div></div>
+    <div class="belly"></div>
+    <div class="arm left"></div>
+    <div class="arm right"></div>
+    <div class="leg left"></div>
+    <div class="leg right"></div>
+    <div class="mouth"></div>
+    <div class="sprout">
+      <div class="leaf left"></div>
+      <div class="leaf right"></div>
+      <div class="flower"></div>
+    </div>
+  </div>
+</div>
+
+<div class="heart">❤️</div>
+<div class="signature">от Марии</div>
+
+<!-- Контейнер для шариков вверху -->
+<div class="balloons-container" id="balloons-container"></div>
+
+<!-- Гирлянда из флажков -->
+<div class="garland">
+  <div class="flag"></div>
+  <div class="flag"></div>
+  <div class="flag"></div>
+  <div class="flag"></div>
+  <div class="flag"></div>
+  <div class="flag"></div>
+  <div class="flag"></div>
+  <div class="flag"></div>
+  <div class="flag"></div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const scene = document.querySelector('.scene');
+  const balloonsContainer = document.getElementById('balloons-container');
+  const colors = ['red', 'yellow', 'blue', 'purple', 'green'];
+  
+  // Функция создания шарика
+  function createBalloon(color, index) {
+    const balloon = document.createElement('div');
+    balloon.className = `balloon ${color}`;
+    
+    // Позиционируем шарик у "рук" лягушки
+    const leftArm = index % 2 === 0;
+    const offsetX = leftArm ? -35 : 35;
+    const offsetY = -10;
+    
+    // Устанавливаем начальную позицию
+    balloon.style.left = '50%';
+    balloon.style.bottom = '80px';
+    balloon.style.setProperty('--translate-x-initial', `${offsetX}px`);
+    balloon.style.setProperty('--translate-y-initial', `${offsetY}px`);
+    
+    // Случайная конечная позиция в верхней части экрана
+    const finalX = (Math.random() * window.innerWidth - window.innerWidth/2);
+    const finalY = -(Math.random() * 150 + 50); // Отрицательное значение для верха экрана
+    balloon.style.setProperty('--translate-x-final', `${finalX}px`);
+    balloon.style.setProperty('--translate-y-final', `${finalY}px`);
+    
+    // Задержка для каждого шарика
+    balloon.style.animation = `launchBalloon 4s ease-out forwards`;
+    balloon.style.animationDelay = `${index * 0.3}s`;
+    
+    return balloon;
+  }
+  
+  // Функция запуска шариков
+  function launchBalloons() {
+    // Создаем 5 шариков разных цветов
+    for (let i = 0; i < 5; i++) {
+      const color = colors[i % colors.length];
+      const balloon = createBalloon(color, i);
+      scene.appendChild(balloon);
+      
+      // Перемещаем шарик в контейнер вверху после анимации
+      setTimeout(() => {
+        if (balloon.parentNode) {
+          balloon.parentNode.removeChild(balloon);
+          // Устанавливаем финальную позицию
+          balloon.style.transform = `translate(${balloon.style.getPropertyValue('--translate-x-final')}, ${balloon.style.getPropertyValue('--translate-y-final')}) scale(1)`;
+          balloon.style.animation = 'none';
+          balloonsContainer.appendChild(balloon);
+        }
+      }, 4000 + i * 300);
+    }
+  }
+  
+  // Запускаем анимацию сразу
+  setTimeout(() => {
+    launchBalloons();
+  }, 2000);
+});
+</script>
+
+</body>
+</html>
